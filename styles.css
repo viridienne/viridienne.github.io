@@ -1002,6 +1002,7 @@ nav ul li a.active {
 .project-bg {
     position: absolute;
     inset: 0;
+    background-image: var(--bg);
     background-size: cover;
     background-position: center;
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s, opacity 0.4s;
@@ -1013,6 +1014,49 @@ nav ul li a.active {
     transform: scale(1.08);
     opacity: 0.85;
     filter: saturate(1.1) brightness(1);
+}
+
+/* Square app icons: whole icon centered over a blurred copy, instead of a zoomed crop */
+.project-bg.is-icon {
+    background-image: none;
+    opacity: 0.85;
+}
+.project-bg.is-icon::before,
+.project-bg.is-icon::after {
+    content: '';
+    position: absolute;
+    background-image: var(--bg);
+    background-size: cover;
+    background-position: center;
+}
+.project-bg.is-icon::before {
+    inset: -30px;
+    filter: blur(24px);
+    opacity: 0.55;
+}
+.project-bg.is-icon::after {
+    left: 50%;
+    top: 40%;
+    height: 56%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 18%;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+}
+.project-card:hover .project-bg.is-icon {
+    transform: scale(1.04);
+    opacity: 1;
+}
+/* narrow cards: titles wrap to 2-3 lines, so keep the icon above them */
+@media (max-width: 768px) {
+    .project-bg.is-icon::after {
+        top: 30%;
+        height: 40%;
+    }
+    /* hover-only tags still took space and pushed titles up into the icon */
+    .project-card .project-bottom .project-tags {
+        display: none;
+    }
 }
 
 /* gradient from bottom */
@@ -1657,13 +1701,12 @@ footer {
     }
     .projects-grid {
         grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: auto;
+        grid-template-rows: none; /* every row uses grid-auto-rows; "auto" collapsed row 1 to 0px */
     }
     .project-card:nth-child(n) {
         grid-column: span 1;
         grid-row: span 1;
     }
-    .project-card:nth-child(1),
     .project-card:nth-child(3) {
         grid-column: span 2;
     }
@@ -1705,7 +1748,6 @@ footer {
         grid-row: span 1;
         height: 180px;
     }
-    .project-card:nth-child(1),
     .project-card:nth-child(3) {
         grid-column: span 2;
         height: 220px;

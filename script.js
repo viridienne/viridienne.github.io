@@ -87,7 +87,7 @@ const bgObserver = new IntersectionObserver((entries) => {
         if (!entry.isIntersecting) return;
         const bg = entry.target;
         const src = bg.dataset.bg;
-        if (src) bg.style.backgroundImage = `url('${src}')`;
+        if (src) bg.style.setProperty('--bg', `url('${src}')`);
         bgObserver.unobserve(bg);
     });
 }, { rootMargin: '200px' });
