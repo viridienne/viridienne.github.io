@@ -24,7 +24,7 @@ Three source files + local image assets:
 - `index.html` — all page structure and content. Sections in order: `#home` (hero), `#about`, `#experience`, `#skills`, `#projects`, `#contact`
 - `styles.css` — all styling. Dark pixel/retro theme. CSS variables defined in `:root`: `--primary-color`, `--secondary-color`, `--background-color`, `--text-color`, `--card-background`, `--pixel-font`
 - `script.js` — smooth scrolling, nav background-on-scroll, contact form handler, skill card scroll-in animation via `IntersectionObserver`
-- `assets/` — all local images (project icons as `.webp`, screenshots in `assets/screens/<abbr>-ss/`, hero background `hero-bg.webp`, share image `og-image.jpg`)
+- `assets/` — all local images (project icons as `.webp`, screenshots in `assets/screens/<abbr>-ss/`, hero screenshot-wall thumbnails in `assets/hero-wall/` (01–32.webp, filled into `.hero-wall` by `script.js`), share image `og-image.jpg`)
 
 ## Key Patterns
 

@@ -81,6 +81,19 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal, .reveal-child').forEach(el => revealObserver.observe(el));
 
+// Hero screenshot wall: 32 thumbs in assets/hero-wall, 8 per column, each column's set doubled for a seamless loop
+const heroWall = document.querySelector('.hero-wall');
+if (heroWall) {
+    for (let c = 0; c < 4; c++) {
+        let imgs = '';
+        for (let i = 0; i < 8; i++) {
+            const n = String(c * 8 + i + 1).padStart(2, '0');
+            imgs += `<img src="assets/hero-wall/${n}.webp" alt="" width="260" height="491" decoding="async">`;
+        }
+        heroWall.insertAdjacentHTML('beforeend', `<div class="wall-col"><div class="wall-track">${imgs}${imgs}</div></div>`);
+    }
+}
+
 // Lazy-load project card backgrounds
 const bgObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {

@@ -284,15 +284,65 @@ nav ul li a.active {
     z-index: 0;
 }
 
-/* Hero background image */
-.hero-image-layer {
+/* Hero background: tilted wall of my game screenshots, columns scroll in alternate directions */
+.hero-wall {
     position: absolute;
-    inset: 0;
-    background-image: url('assets/hero-bg.webp');
-    background-size: cover;
-    background-position: center center;
-    opacity: 0.75;
+    top: -25%;
+    bottom: -25%;
+    left: 42%;
+    right: -6%;
+    display: flex;
+    gap: 16px;
+    transform: rotate(-8deg);
+    opacity: 0.6;
+    filter: saturate(0.85) brightness(0.8);
+    /* fade into the dark left side so the headline stays readable */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 40%);
     z-index: 1;
+    pointer-events: none;
+}
+.wall-col {
+    flex: 1;
+    min-width: 0;
+}
+.wall-track {
+    animation: wallUp 70s linear infinite;
+}
+.wall-col:nth-child(even) .wall-track {
+    animation-name: wallDown;
+    animation-duration: 85s;
+}
+.wall-track img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 17;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 16px; /* margin, not gap: keeps the duplicated half exactly 50% for a seamless loop */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+@keyframes wallUp {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+}
+@keyframes wallDown {
+    from { transform: translateY(-50%); }
+    to   { transform: translateY(0); }
+}
+@media (max-width: 768px) {
+    .hero-wall {
+        left: -10%;
+        right: -10%;
+        gap: 10px;
+        opacity: 0.14;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+    .wall-col:nth-child(4) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wall-track { animation: none; }
 }
 
 /* CRT scanlines */
