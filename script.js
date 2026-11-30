@@ -218,6 +218,22 @@ const projectData = {
             { label: '<i class="fab fa-apple"></i> App Store', url: 'https://apps.apple.com/app/tap-music-gallery/id6752386492', cls: 'link-apple' }
         ]
     },
+    'jewel-sort': {
+        title: 'Jewel Sort: Color Melody',
+        image: 'assets/jewel-sort-icon.webp',
+        tags: ['Unity', 'C#', 'Music', 'Puzzle', 'Mobile'],
+        desc: 'A relaxing gem-sorting puzzle where every correct placement restores a piece of artwork and layers a new instrument into the soundtrack.',
+        screenshots: [
+            'assets/screens/ncjs-ss/1.webp',
+            'assets/screens/ncjs-ss/2.webp',
+            'assets/screens/ncjs-ss/3.webp',
+            'assets/screens/ncjs-ss/4.webp',
+            'assets/screens/ncjs-ss/5.webp',
+        ],
+        links: [
+            { label: '<i class="fab fa-google-play"></i> Google Play', url: 'https://play.google.com/store/apps/details?id=com.ngd.sortmusic', cls: 'link-play' }
+        ]
+    },
     'heroic-defense': {
         title: 'Heroic Defense',
         image: 'assets/heroic-defense.webp',
@@ -428,7 +444,12 @@ const contactForm = document.querySelector('.contact-form');
 if (contactForm) {
     contactForm.addEventListener('submit', function(e) {
         e.preventDefault();
-        alert('Thank you for your message! I will get back to you soon.');
-        contactForm.reset();
+        // No backend on GitHub Pages: hand the message to the visitor's mail app.
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+        const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+        const body = encodeURIComponent(`${message}\n\n${name} <${email}>`);
+        window.location.href = `mailto:hoanganh.tang0202@gmail.com?subject=${subject}&body=${body}`;
     });
 }

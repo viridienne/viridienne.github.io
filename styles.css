@@ -288,7 +288,7 @@ nav ul li a.active {
 .hero-image-layer {
     position: absolute;
     inset: 0;
-    background-image: url('assets/ShVC42y.jpeg');
+    background-image: url('assets/hero-bg.webp');
     background-size: cover;
     background-position: center center;
     opacity: 0.75;

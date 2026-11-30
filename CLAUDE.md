@@ -19,12 +19,12 @@ Deploy by pushing to the `main` branch — GitHub Pages serves the repo root aut
 
 ## Architecture
 
-Three source files + one local image asset:
+Three source files + local image assets:
 
 - `index.html` — all page structure and content. Sections in order: `#home` (hero), `#about`, `#experience`, `#skills`, `#projects`, `#contact`
 - `styles.css` — all styling. Dark pixel/retro theme. CSS variables defined in `:root`: `--primary-color`, `--secondary-color`, `--background-color`, `--text-color`, `--card-background`, `--pixel-font`
 - `script.js` — smooth scrolling, nav background-on-scroll, contact form handler, skill card scroll-in animation via `IntersectionObserver`
-- `the swordman.png` — local project screenshot (only local image; all other images are external URLs)
+- `assets/` — all local images (project icons as `.webp`, screenshots in `assets/screens/<abbr>-ss/`, hero background `hero-bg.webp`, share image `og-image.jpg`)
 
 ## Key Patterns
 
@@ -32,7 +32,7 @@ Three source files + one local image asset:
 
 **Experience skill toggles** use `toggleSkills(btn)` defined inline at the bottom of `index.html` (not in `script.js`). The button toggles the adjacent `.skills-list` sibling.
 
-**Contact form** currently shows an `alert()` on submit — there is no backend. Integrating a real form service (e.g. Formspree) would require updating the `<form>` action and the submit handler in `script.js`.
+**Contact form** has no backend: the submit handler in `script.js` opens a prefilled `mailto:` in the visitor's mail app.
 
 **External dependencies** loaded via CDN (no local copies):
 - Google Fonts: `Press Start 2P` (pixel font used site-wide via `--pixel-font`)
