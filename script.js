@@ -94,6 +94,15 @@ if (heroWall) {
     }
 }
 
+// Current job length, counted like LinkedIn (start and current month both included)
+document.querySelectorAll('.job-length[data-start]').forEach(el => {
+    const [y, m] = el.dataset.start.split('-').map(Number);
+    const now = new Date();
+    const months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m) + 1;
+    const yrs = Math.floor(months / 12), mos = months % 12;
+    el.textContent = [yrs && `${yrs} yr${yrs > 1 ? 's' : ''}`, mos && `${mos} mo${mos > 1 ? 's' : ''}`].filter(Boolean).join(' ');
+});
+
 // Lazy-load project card backgrounds
 const bgObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {

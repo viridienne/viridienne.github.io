@@ -1431,25 +1431,46 @@ nav ul li a.active {
 .job-projects {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.5rem;
 }
 
-.job-projects a {
-    border-radius: var(--radius-tag);
-    overflow: hidden;
-    transition: transform 0.2s, opacity 0.2s;
-    display: inline-block;
-    border: 1px solid var(--border);
-}
-
-.job-projects a:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255,184,0,0.3);
+.job-projects-label {
+    font-family: var(--pixel-font);
+    font-size: 0.45rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-right: 0.35rem;
 }
 
 .project-thumb-btn {
     cursor: pointer;
     display: inline-block;
+    padding: 0;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-tag);
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.project-thumb-btn:hover,
+.project-thumb-btn:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--amber);
+    box-shadow: 0 4px 14px rgba(255, 184, 0, 0.25);
+    outline: none;
+}
+
+/* the left timeline column already shows the dates; repeat them only where it is hidden (≤768px) */
+.job-dates {
+    display: none;
+}
+@media (max-width: 768px) {
+    .job-dates {
+        display: inline;
+    }
 }
 
 .project-thumb {
