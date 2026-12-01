@@ -55,12 +55,14 @@ window.addEventListener('scroll', () => {
     if (ctaFloat) ctaFloat.classList.toggle('visible', pastHero && !atContact);
 });
 
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Smooth scrolling for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     });
 });
 
@@ -80,6 +82,9 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 
 document.querySelectorAll('.reveal, .reveal-child').forEach(el => revealObserver.observe(el));
+
+document.querySelectorAll('.skill-category-card li').forEach(li =>
+    li.style.setProperty('--i', Array.prototype.indexOf.call(li.parentElement.children, li)));
 
 // Hero screenshot wall: 32 thumbs in assets/hero-wall, 8 per column, each column's set doubled for a seamless loop
 const heroWall = document.querySelector('.hero-wall');
@@ -445,6 +450,8 @@ const countUpObserver = new IntersectionObserver((entries) => {
         const el = entry.target;
         const target = parseInt(el.dataset.count, 10);
         const suffix = el.dataset.suffix || '';
+        countUpObserver.unobserve(el);
+        if (reduceMotion) { el.textContent = target + suffix; return; }
         const duration = 1200;
         const start = performance.now();
 
@@ -455,7 +462,6 @@ const countUpObserver = new IntersectionObserver((entries) => {
             if (progress < 1) requestAnimationFrame(tick);
         }
         requestAnimationFrame(tick);
-        countUpObserver.unobserve(el);
     });
 }, { threshold: 0.5 });
 

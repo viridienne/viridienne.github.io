@@ -343,6 +343,15 @@ nav ul li a.active {
 }
 @media (prefers-reduced-motion: reduce) {
     .wall-track { animation: none; }
+    /* Jump every reveal, glitch, particle and pulse straight to its end state */
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+    html { scroll-behavior: auto; }
 }
 
 /* CRT scanlines */
@@ -943,6 +952,17 @@ nav ul li a.active {
 
 .skill-category-card ul li::before {
     display: none;
+}
+
+/* Tags pop in one by one once their card has revealed (--i set in script.js) */
+.skill-category-card.visible ul li {
+    animation: tagIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.3s + var(--i, 0) * 40ms);
+}
+
+@keyframes tagIn {
+    from { opacity: 0; transform: translateY(6px) scale(0.9); }
+    to   { opacity: 1; transform: none; }
 }
 
 /* =====================
